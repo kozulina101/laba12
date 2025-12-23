@@ -1,0 +1,39 @@
+﻿<Window x:Class="WordTrainer.TrainingCategoryDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Выбор категории для тренировки" Height="300" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Background="#F5F5F5">
+        <StackPanel Margin="20">
+            <TextBlock Text="🎯 Выберите категорию для тренировки" 
+                       FontSize="18" FontWeight="Bold" 
+                       Foreground="#1976D2" Margin="0,0,0,20"/>
+
+            <Border Background="White" CornerRadius="10" Padding="15" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Категория:" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <ComboBox x:Name="CategoryComboBox" Height="30" FontSize="14"/>
+
+                    <TextBlock Text="Или тренируйтесь по всем словам:" 
+                               Margin="0,20,0,10" FontWeight="SemiBold"/>
+                    <RadioButton x:Name="AllCategoriesRadio" Content="Все категории" 
+                                 GroupName="CategoryChoice" IsChecked="True"
+                                 FontSize="13" Margin="5"/>
+                    <RadioButton x:Name="SpecificCategoryRadio" Content="Выбранная категория" 
+                                 GroupName="CategoryChoice"
+                                 FontSize="13" Margin="5"/>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Отмена" Width="80" Height="30" Margin="0,0,10,0"
+                        Click="CancelButton_Click"/>
+                <Button Content="Начать тренировку" Width="120" Height="30" 
+                        Background="#1976D2" Foreground="White" FontWeight="Bold"
+                        Click="StartButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

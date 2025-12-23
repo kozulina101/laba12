@@ -1,0 +1,128 @@
+﻿<Window x:Class="WordTrainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Word Trainer" 
+        Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="#1976D2" Padding="10">
+            <TextBlock 
+                       FontSize="18" FontWeight="Bold" 
+                       Foreground="White" HorizontalAlignment="Center" Text="Duolingo 3000" FontFamily="Wide Latin"/>
+        </Border>
+
+        <!-- Основной контент -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая панель -->
+            <Border Grid.Column="0" Background="#F0F8FF" 
+                    Margin="0,0,5,0" BorderBrush="#BBDEFB" 
+                    BorderThickness="1" Padding="10">
+                <StackPanel>
+                    <TextBlock Text="Меню" FontWeight="Bold" 
+                               FontSize="14" Margin="0,0,0,10"/>
+                    
+                    <Button Content="Добавить слово" 
+                            Background="#1976D2" Foreground="White"
+                            Padding="10,5" Margin="0,5"
+                            Click="AddWordButton_Click"/>
+                    <Button Content="Начать тренировку" 
+                            Background="#1976D2" Foreground="White"
+                            Padding="10,5" Margin="0,5"
+                            Click="StartTrainingButton_Click"/>
+                    <Button Content="Добавить примеры" 
+                            Background="#1976D2" Foreground="White"
+                            Padding="10,5" Margin="0,5"
+                            Click="AddSampleButton_Click"/>
+                    <Button Content="Сохранить словарь" 
+                            Background="#1976D2" Foreground="White"
+                            Padding="10,5" Margin="0,5"
+                            Click="SaveButton_Click"/>
+                    <Button Content="Загрузить словарь" 
+                            Background="#1976D2" Foreground="White"
+                            Padding="10,5" Margin="0,5"
+                            Click="LoadButton_Click"/>
+                    
+                    <Separator Margin="0,10"/>
+                    
+                    <TextBlock Text="Категория:" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="CategoryComboBox" Margin="0,5" 
+                              SelectionChanged="CategoryComboBox_SelectionChanged"/>
+                    
+                    <TextBlock Text="Статистика:" FontWeight="SemiBold" Margin="0,10,0,0"/>
+                    <TextBlock x:Name="StatsText" Text="Слов: 0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Правая панель -->
+            <Border Grid.Column="1" Background="White" 
+                    BorderBrush="#BBDEFB" BorderThickness="1">
+                <Grid>
+                    <!-- Список слов -->
+                    <Grid x:Name="WordListGrid" Visibility="Visible">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Text="Словарь" FontWeight="Bold" 
+                                   FontSize="16" Margin="10"/>
+                        
+                        <DataGrid x:Name="WordsDataGrid" Grid.Row="1" 
+                                  Margin="10" AutoGenerateColumns="False"
+                                  CanUserAddRows="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Слово" 
+                                                    Binding="{Binding ForeignWord}" 
+                                                    Width="150"/>
+                                <DataGridTextColumn Header="Перевод" 
+                                                    Binding="{Binding Translation}" 
+                                                    Width="150"/>
+                                <DataGridTextColumn Header="Категория" 
+                                                    Binding="{Binding Category}" 
+                                                    Width="100"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                    
+                    <!-- Тренировка -->
+                    <Grid x:Name="TrainingGrid" Visibility="Collapsed">
+                        <StackPanel Margin="20" VerticalAlignment="Center">
+                            <TextBlock x:Name="QuestionText" Text="Вопрос" 
+                                       FontSize="24" FontWeight="Bold" 
+                                       HorizontalAlignment="Center" 
+                                       Margin="0,0,0,20"/>
+                            
+                            <StackPanel x:Name="OptionsPanel" Margin="0,0,0,20"/>
+                            
+                            <Button x:Name="NextQuestionButton" 
+                                    Content="Следующий вопрос" 
+                                    Background="#1976D2" Foreground="White"
+                                    Padding="10,5" Margin="0,5"
+                                    Click="NextQuestionButton_Click"
+                                    HorizontalAlignment="Center"/>
+                            
+                            <Button x:Name="EndTrainingButton" 
+                                    Content="Закончить тренировку" 
+                                    Background="#1976D2" Foreground="White"
+                                    Padding="10,5" Margin="0,5"
+                                    Click="EndTrainingButton_Click"
+                                    HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
